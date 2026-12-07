@@ -1,0 +1,600 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Épargne/Bourse"><meta name="theme-color" content="#17333f">
+<script>window.EOB_HOSTED=true</script><style>body{margin:0;font:15px system-ui;background:#17333f}[hidden]{display:none!important}</style></head><body>
+<title>Épargne ou Bourse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:dark;--bg:#17333f;--card:#1f4455;--card2:#28566a;--field:#16303c;--fg:#f6f1e7;--mut:#aec6cf;--line:#356173;--inv:#7fe3c4;--sav:#ffb784;--bad:#ff8c86;--opt:#ffe08a;--dep:#93b3be;--onacc:#0e2b35;--sh:none;--sans:"Figtree",system-ui,sans-serif}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3eee2;--card:#fffdf8;--card2:#efe8d8;--field:#f4eee1;--fg:#17323f;--mut:#566f79;--line:#ddd3be;--inv:#157660;--sav:#bf6420;--bad:#c4443c;--opt:#9a7000;--dep:#869aa1;--onacc:#ffffff;--sh:0 1px 3px rgba(23,50,63,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);font-variant-numeric:tabular-nums;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top,main{max-width:1000px;margin-left:auto;margin-right:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+.col{min-width:0}
+h1{font:700 1.2rem var(--sans);margin:0;display:flex;align-items:center;gap:10px}
+h2{font:700 1.08rem/1.3 var(--sans);margin:0 0 12px}
+p{margin:0}.mut{color:var(--mut);font-size:.88rem}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+.tg{min-height:38px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:19px;padding:0 14px;font:600 .8rem var(--sans);cursor:pointer;box-shadow:var(--sh)}
+section{background:var(--card);border-radius:22px;padding:20px 18px;margin-bottom:14px;min-width:0;box-shadow:var(--sh)}
+label{display:block;font-size:.86rem;font-weight:500;color:var(--mut);margin:14px 0 6px}
+input[type=number],input[type=date],input[type=month],select{width:100%;min-width:0;min-height:50px;padding:10px 14px;font:600 16px var(--sans);color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:14px}
+.line input{background:var(--card)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--inv);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--inv);border:4px solid var(--card);margin-top:-11px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--inv);border:4px solid var(--card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:340px){.line .two{grid-template-columns:1fr}}
+.seg{display:flex;gap:4px;padding:4px;background:var(--field);border-radius:16px}
+.seg button{flex:1;min-height:46px;border:0;border-radius:12px;background:none;color:var(--mut);font:600 .9rem var(--sans);padding:0 6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--inv);color:var(--onacc);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border:1.5px solid var(--line);background:none;color:var(--fg);border-radius:14px;padding:0 14px;font:600 .9rem var(--sans);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--onacc)}
+.check{display:flex;gap:12px;align-items:center;color:var(--fg);font-size:1rem;font-weight:500;margin:0;min-height:50px}
+.check input{-webkit-appearance:none;appearance:none;width:52px;height:30px;border-radius:15px;background:var(--field);border:1.5px solid var(--dep);position:relative;flex:none;margin:0;cursor:pointer}
+.check input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--dep);transition:transform .15s}
+.check input:checked{background:var(--inv);border-color:var(--inv)}
+.check input:checked::after{transform:translateX(22px);background:var(--onacc)}
+.q{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--dep);background:none;color:var(--mut);font:700 12px var(--sans);cursor:pointer;margin-left:6px;vertical-align:middle;padding:0;flex:none}
+.q::after{content:"";position:absolute;inset:-10px}
+.w{min-height:40px;border:1.5px solid var(--line);background:none;color:var(--fg);border-radius:12px;padding:0 13px;font:600 .85rem var(--sans);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{min-height:48px;border:1.5px solid var(--dep);background:none;color:var(--fg);border-radius:14px;padding:0 18px;font:600 .9rem var(--sans);cursor:pointer}
+.btn.main{background:var(--inv);color:var(--onacc);border-color:var(--inv);font-weight:700}
+.box{margin-top:12px;padding:14px;border-radius:16px;background:var(--card2)}
+textarea{width:100%;min-height:90px;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px;font:16px ui-monospace,Menlo,monospace}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res>div{min-width:0;padding:14px 12px;border-radius:18px;background:var(--card2)}
+.res>div>span:first-child{display:block;font-size:.82rem;font-weight:600}
+.res b{display:block;font:700 clamp(1.25rem,6.4vw,1.9rem)/1.2 var(--sans);margin:4px 0;overflow-wrap:anywhere}
+.res .mut{display:block;font-size:.8rem}
+.res.three{grid-template-columns:repeat(3,1fr);gap:8px}
+.res.three>div{padding:12px 9px;background:var(--card2);color:var(--c)}
+.res.three b{font-size:clamp(.95rem,4.5vw,1.3rem);color:var(--c)}
+.s{color:var(--sav)}.i{color:var(--inv)}.up{color:var(--inv)}.down{color:var(--bad)}
+#gap,#waitTxt{margin-top:14px}
+.bars{display:grid;gap:14px;margin-top:18px}
+.br>span{display:flex;justify-content:space-between;font-size:.84rem;color:var(--mut);margin-bottom:6px}
+.br em{font-style:normal;font-weight:700}
+.bt{position:relative;height:14px;border-radius:7px;background:var(--field)}
+.bt i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;min-width:7px}
+.bt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.75}
+.big{display:block;font:700 clamp(2.1rem,11.5vw,3rem)/1.1 var(--sans);letter-spacing:-.02em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;font-weight:500;margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:16px;border-top:3px solid;margin-right:6px;vertical-align:middle;border-radius:2px}
+.legend .d{color:var(--mut)}.legend .d::before{border-top-style:dashed}
+#chart,#pchart,#hchart{width:100%;display:block;touch-action:pan-y}
+svg text{font-family:var(--sans)}
+#chart text,#pchart text,#hchart text{fill:var(--mut);font-size:11px}
+#tip{font-size:.86rem;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:500 .84rem var(--sans)}
+th,td{padding:10px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 .78rem var(--sans);color:var(--mut)}
+th:first-child,td:first-child{text-align:left}
+tr.on td{background:var(--card2);font-weight:700}
+tr.on td:first-child{border-radius:10px 0 0 10px}tr.on td:last-child{border-radius:0 10px 10px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--inv);font:500 1.6rem/1 var(--sans)}
+details[open]>summary::after{content:"−"}
+details p{font-size:.9rem;color:var(--mut);margin-top:10px}
+details a{color:var(--inv)}
+.line{background:var(--field);border-radius:18px;padding:14px 14px 4px;margin-top:12px}
+.line .h{display:flex;justify-content:space-between;align-items:center}
+.line .h b{font-weight:700}
+.line summary{font-size:.88rem;color:var(--mut)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px}
+.x{border:0;background:none;color:var(--mut);font-size:1.7rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.donut{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut ul{list-style:none;margin:0;padding:0;font-size:.92rem;font-weight:500;flex:1;min-width:150px;display:grid;gap:10px}
+.donut li{display:flex;align-items:center}.donut li b{margin-left:auto;padding-left:10px}
+#mini{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:8px 0 10px;margin-bottom:12px}
+#mini:empty{display:none}
+#mini div{padding:0 12px 0 0;min-width:0}#mini div+div{padding-left:14px;border-left:1px solid var(--line)}
+#mini span{display:block;font-size:.76rem;font-weight:600;color:var(--mut)}
+#mini b{display:block;font:700 1.2rem/1.3 var(--sans);overflow-wrap:anywhere}
+dialog{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:520px;max-height:80vh;background:var(--card);color:var(--fg);border:0;border-radius:26px 26px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:rgba(5,20,28,.6)}
+dialog h2{margin-bottom:8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;padding-top:8px;border:0;background:none;color:var(--mut);font:600 .76rem var(--sans);cursor:pointer}
+nav button::before{content:"";position:absolute;top:4px;left:50%;width:62px;height:32px;margin-left:-31px;border-radius:16px;background:transparent}
+nav svg{position:relative;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--fg)}
+nav button[aria-selected=true]::before{background:color-mix(in srgb,var(--inv) 28%,transparent)}
+@media(min-width:860px){
+ body{padding-top:76px;padding-bottom:40px}
+ main{grid-template-columns:370px minmax(0,1fr);column-gap:22px;align-items:start}
+ #mini{display:none}
+ nav{top:0;bottom:auto;border-radius:0;justify-content:center;padding-top:calc(8px + env(safe-area-inset-top,0px));box-shadow:0 6px 20px rgba(0,0,0,.12)}
+ nav button{flex:none;width:210px;flex-direction:row;justify-content:center;gap:10px;min-height:46px;padding-top:0}
+ nav button::before{top:7px;width:100%;left:0;margin-left:0;height:32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<div class="top brand"><h1><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="var(--inv)"/><polyline points="6,20 11,13 15,17 22,8" fill="none" stroke="var(--onacc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Épargne ou Bourse</h1><button type="button" class="tg" id="theme">Thème clair</button></div>
+<div id="mini" class="top" aria-live="polite"></div>
+<div class="top"><section>
+ <h2>Et si… <span class="mut" style="font-weight:400">(pour les deux onglets)</span></h2>
+ <label class="check"><input type="checkbox" id="real"> Compter l'inflation <button type="button" class="q" data-t="inflation" aria-label="Expliquer : inflation">?</button></label>
+ <label class="check"><input type="checkbox" id="crash"> Un krach boursier survenait <button type="button" class="q" data-t="krach" aria-label="Expliquer : krach">?</button></label>
+ <div id="crashBox" class="two"><div><label for="cyear">Dans <b id="cyv"></b></label><input id="cyear" type="range" min="1" max="30"></div>
+ <div><label for="csize">Chute de <b id="csv"></b></label><input id="csize" type="range" min="10" max="60" step="5"></div></div>
+</section></div>
+<main id="p1">
+<div class="col">
+<section>
+  <div class="seg" id="mode"><button data-v="sim">Simuler</button><button data-v="goal">Atteindre un objectif</button></div>
+  <div id="goalBox"><label for="goal">Montant à atteindre (€)</label><input id="goal" type="number" min="0" step="1000" inputmode="numeric"></div>
+  <div class="two"><div><label for="start">Montant de départ (€)</label><input id="start" type="number" min="0" step="500" inputmode="numeric"></div>
+  <div id="yBox"><label for="monthly">Épargne par mois (€)</label><input id="monthly" type="number" min="0" step="25" inputmode="numeric"></div></div>
+  <label for="years">Durée : <b id="yv"></b></label><input id="years" type="range" min="1" max="40">
+</section>
+<section>
+  <label for="asset" style="margin-top:0">Placement en bourse</label>
+  <select id="asset"><option value="world">Actions monde (MSCI World)</option><option value="usa">Actions américaines (S&amp;P 500)</option><option value="europe">Actions européennes (MSCI Europe)</option></select>
+  <div class="row"><span class="mut">Mots utiles</span><button type="button" class="w" data-t="etf">ETF</button><button type="button" class="w" data-t="world">MSCI World</button><button type="button" class="w" data-t="sp500">S&amp;P 500</button></div>
+  <label>Scénario <button type="button" class="q" data-t="scenario" aria-label="Expliquer : scénario">?</button></label>
+  <div class="seg" id="scen"><button data-v="0">Pessimiste</button><button data-v="1">Rationnel</button><button data-v="2">Optimiste</button></div>
+  <p class="mut" id="scInfo" style="margin-top:8px"></p>
+</section>
+<section><details><summary>Réglages</summary>
+  <div class="two"><div><label for="srate">Taux épargne (% / an)</label><input id="srate" type="number" step="0.1" min="0" max="10"></div>
+  <div><label for="infl">Inflation (% / an)</label><input id="infl" type="number" step="0.1" min="0" max="15"></div>
+  <div><label for="fee">Frais du fonds (% / an)</label><input id="fee" type="number" step="0.05" min="0" max="5"></div>
+  <div><label for="tob">Taxe de bourse (%)</label><input id="tob" type="number" step="0.01" min="0" max="2"></div></div>
+  <label for="persons">Exonérations fiscales</label><select id="persons"><option value="1">1 personne</option><option value="2">Couple (2 personnes)</option></select>
+  <p class="mut" style="margin-top:8px">Taux épargne, inflation et exonérations valent aussi pour le portefeuille.</p>
+</details></section>
+</div>
+<div class="col">
+<section aria-live="polite">
+  <h2 id="rt"></h2>
+  <div class="res"><div><span class="s">Compte épargne</span><b class="s" id="rs"></b><span class="mut" id="ss"></span></div>
+  <div><span class="i">Bourse</span><b class="i" id="ri"></b><span class="mut" id="si"></span></div></div>
+  <div class="bars" id="bars"></div>
+  <p id="gap"></p>
+</section>
+<section><h2>Évolution année après année</h2>
+  <div class="legend"><span class="i">Bourse</span><span class="s">Épargne</span><span class="d">Argent versé</span></div>
+  <svg id="chart" role="img" aria-label="Évolution de l'épargne et de l'investissement"></svg><p id="tip"></p></section>
+<section id="waitBox"><h2>Le coût de l'attente</h2>
+  <p class="mut">L'argent reste sur le compte épargne, puis part en bourse. La date d'arrivée ne change pas.</p>
+  <div class="seg" id="wait" style="margin:10px 0"><button data-v="1">1 an</button><button data-v="3">3 ans</button><button data-v="5">5 ans</button></div>
+  <p id="waitTxt"></p></section>
+<section><h2>Les trois scénarios côte à côte</h2><div class="tw"><table id="cmp"></table></div>
+<p class="mut" style="margin-top:8px">La bourse ne monte pas en ligne droite. En 2008, le MSCI World a perdu environ 37 % en euros. N'y placez pas l'argent dont vous aurez besoin bientôt.</p></section>
+<section><details><summary>Tableau détaillé</summary><div class="tw"><table id="tbl"></table></div></details></section>
+</div>
+</main>
+<main id="p2" hidden>
+<div class="col">
+<section><h2>Profils d'exemple <button type="button" class="q" data-t="profil" aria-label="Expliquer : profils">?</button></h2>
+ <div class="chips" id="profiles"><button data-p="prudent">Prudent</button><button data-p="equilibre">Équilibré</button><button data-p="dynamique">Dynamique</button></div>
+ <div id="confirm" class="box" hidden><p id="confirmTxt"></p><div class="row"><button class="btn main" id="yes">Remplacer</button><button class="btn" id="no">Annuler</button></div></div>
+ <button class="btn" id="undo" hidden style="margin-top:8px">Revenir à mes lignes d'avant</button>
+</section>
+<section><h2>Composer mon portefeuille</h2>
+ <p class="mut">Touchez un placement pour l'ajouter ou le retirer.</p>
+ <label>Fonds indiciels (ETF) <button type="button" class="q" data-t="etf" aria-label="Expliquer : ETF">?</button></label><div class="chips" id="cE"></div>
+ <label>Obligations <button type="button" class="q" data-t="obligations" aria-label="Expliquer : obligations">?</button></label><div class="chips" id="cO"></div>
+ <label>Actions <button type="button" class="q" data-t="action" aria-label="Expliquer : action">?</button></label><div class="chips" id="cA"></div>
+</section>
+<section><h2>Mes lignes</h2><p id="mtotal" class="mut"></p><div id="lines"></div></section>
+<section><label for="pyears" style="margin-top:0">Projection sur <b id="pyv"></b></label><input id="pyears" type="range" min="1" max="30"></section>
+<section><details><summary>Sauvegarder ou transférer</summary>
+ <p>Vos données restent sur cet appareil. Ce code permet de les garder ou de les copier sur un autre appareil. Il contient vos montants : ne le partagez pas.</p>
+ <div class="row"><button class="btn" id="mk">Créer mon code</button><button class="btn" id="cp">Copier</button></div>
+ <label for="code">Code de sauvegarde</label><textarea id="code" spellcheck="false" autocomplete="off"></textarea>
+ <div class="row"><button class="btn main" id="restore">Restaurer ce code</button></div><p id="bmsg" role="status"></p>
+</details></section>
+</div>
+<div class="col">
+<section aria-live="polite"><h2>Valeur du portefeuille</h2><div id="now"></div><p class="mut" id="asof"></p></section>
+<section><h2>Depuis vos achats</h2><div class="legend" id="hleg"><span class="i">Valeur</span><span class="d">Argent investi</span></div><svg id="hchart" role="img" aria-label="Évolution passée du portefeuille"></svg><p class="mut" id="hnote"></p></section>
+<section id="allocBox"><h2>Répartition</h2><div class="donut" id="alloc"></div><p class="mut" id="warn"></p></section>
+<section id="projBox"><h2 id="ptitle"></h2>
+ <div class="res three"><div style="--c:var(--bad)"><span>Pessimiste</span><b id="q0"></b></div><div style="--c:var(--inv)"><span>Rationnel</span><b id="q1"></b></div><div style="--c:var(--opt)"><span>Optimiste</span><b id="q2"></b></div></div>
+ <svg id="pchart" role="img" aria-label="Projection du portefeuille selon trois scénarios"></svg>
+ <p class="mut" id="pnote"></p>
+</section>
+<section><details><summary>D'où viennent les scénarios de Claude ?</summary>
+<p>Ce sont des <b>hypothèses de Claude (un assistant IA), établies le 5 décembre 2026</b>. Ce ne sont ni des prévisions fiables ni des conseils d'achat. Vous pouvez les modifier ligne par ligne.</p>
+<p>Le scénario rationnel des fonds monde, S&amp;P 500, Europe, émergents et obligations s'inspire des hypothèses à 10-15 ans en euros de <a href="https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/portfolio-insights/ltcma/noindex/ltcma-2027-report.pdf">J.P. Morgan, édition 2027</a> (6,3 %, 6,1 %, 6,4 %, 7,2 % ; 3,5 % pour les obligations d'États couvertes en euros, utilisées ici comme approximation). Nasdaq 100, les cas pessimistes et optimistes et toutes les actions : choix de Claude selon le niveau de risque.</p>
+<p>Ils diffèrent de ceux du Simulateur, qui s'appuient sur les rendements passés.</p>
+<p>La projection compte la taxe de bourse, les frais des fonds (0,2 % actions, 0,1 % obligations), la taxe de 10 % sur les plus-values des actions au-delà de l'exonération et 30 % sur le gain du fonds obligataire (approximation de la taxe Reynders). Elle ignore le précompte sur les dividendes et les frais de courtage. Le krach touche les actions et fonds d'actions, pas les obligations, qui peuvent pourtant aussi baisser.</p>
+</details></section>
+</div>
+</main>
+<dialog id="gl"><h2 id="glt"></h2><p id="glx"></p><div class="row"><button class="btn main" id="glc">J'ai compris</button></div></dialog>
+<nav role="tablist" aria-label="Pages"><button role="tab" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Simulateur</button><button role="tab" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg>Mon portefeuille</button></nav>
+
+<footer class="top"><section><details><summary>Hypothèses et sources</summary>
+<p><b>Rendements annuels en euros, dividendes réinvestis.</b> Rationnel : moyenne longue (MSCI World 6,7 % de fin 2000 à octobre 2026 ; S&amp;P 500 8,2 % de fin 2000 à août 2026 ; MSCI Europe 5,5 % de fin 1998 à octobre 2026). Optimiste : les 10 dernières années (World 12,7 % et Europe 9,4 % à octobre 2026 ; S&amp;P 500 14 % de 2016 à 2025). Pessimiste : hypothèse prudente choisie pour cette application, ce n'est pas une mesure historique.</p>
+<p><b>Fiscalité 2026.</b> Épargne réglementée : intérêts exonérés jusqu'à 1 020 € par personne et par an, puis précompte de 15 %. Bourse : taxe de 10 % sur la plus-value au-delà de 10 000 € par personne, calculée comme si tout était vendu en une fois l'année affichée ; taxe sur les opérations de bourse à l'achat et à la vente. Le cas simulé est un fonds indiciel (ETF) d'actions qui réinvestit les dividendes. Les règles sont supposées inchangées.</p>
+<p><b>Calcul.</b> Le montant mensuel est versé au début de chaque mois. Le krach est une baisse en une fois, à la fin de l'année choisie, sans rebond particulier ensuite. Frais de courtage non compris. Le taux d'épargne (1,5 %), les frais (0,2 %), la taxe de bourse (0,12 %, elle peut atteindre 1,32 % selon le fonds) et l'inflation à long terme (2,5 %) sont des valeurs de départ modifiables. En novembre 2026, l'inflation belge était de 5,09 %.</p>
+<p>Sources : <a href="https://www.msci.com/documents/10199/890dd84d-3750-4656-87f2-1229ed5a5d6e">MSCI World</a>, <a href="https://www.msci.com/documents/10199/255599/msci-europe-index-eur-net.pdf">MSCI Europe</a>, <a href="https://www.leconseilpatrimoine.fr/analyses/etf/sp500-msci-world-10000-euros-2000-2026-comparatif-etf/">S&amp;P 500 depuis 2000</a>, <a href="https://fintechfinder.com/blog/sp500-average-annual-return/">S&amp;P 500 sur 10 ans</a>, <a href="https://www.wikifin.be/fr/impots-emploi-et-revenus/declaration-dimpots/vos-revenus-mobiliers/comment-sont-taxes-les-interets">Wikifin (épargne)</a>, <a href="https://wilink.be/taxe-plus-values-2026/">taxe sur les plus-values</a>, <a href="https://comparateur-epargne.be/">taux d'épargne</a>.</p>
+<p>Données relevées le 4 décembre 2026. Outil pédagogique : les rendements passés ne garantissent rien et ceci n'est pas un conseil en investissement.</p>
+</details></section></footer>
+<script>
+const $=id=>document.getElementById(id);
+const eur=v=>new Intl.NumberFormat("fr-BE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v);
+const pct=v=>v.toLocaleString("fr-BE",{maximumFractionDigits:2})+" %";
+const ans=n=>n+(n==1?" an":" ans");
+const signed=v=>(v>=0?"+ ":"− ")+eur(Math.abs(v));
+const R={world:[2,6.7,12.7],usa:[1.5,8.2,14],europe:[1.5,5.5,9.4]};
+// [id, nom, type (E fonds actions, O obligations, A action), cotation, pessimiste, rationnel, optimiste]
+const A=[
+["world","MSCI World","E","IWDA.AS",-1,6.3,10],["sp500","S&P 500","E","SXR8.DE",-2,6.1,11],["ndx","Nasdaq 100","E","SXRV.DE",-5,7,14],
+["em","Pays émergents","E","EMIM.AS",-2,7.2,11],["europe","MSCI Europe","E","IMAE.AS",-1,6.4,9.5],
+["bond","Obligations monde","O","AGGH.AS",0.5,3.5,4.5],
+["nvda","Nvidia","A","NVDA",-12,8,22],["msft","Microsoft","A","MSFT",-3,8,14],["googl","Alphabet","A","GOOGL",-4,8,15],["amzn","Amazon","A","AMZN",-4,8,15],
+["aapl","Apple","A","AAPL",-3,7,13],["ma","Mastercard","A","MA",-2,8,14],["asml","ASML","A","ASML.AS",-7,8,17],["bnp","BNP Paribas","A","BNP.PA",-5,7,12],
+["ai","Air Liquide","A","AI.PA",0,7,11],["tte","TotalEnergies","A","TTE.PA",-4,6,11],["mc","LVMH","A","MC.PA",-5,7,13],["kbc","KBC","A","KBC.BR",-4,7,12]];
+const COL=["#8cc5b0","#dba15a","#8fa8d6","#c98fb0","#d9795e","#b9c46a","#6fb3c4","#e0b98a","#a595d6","#7fae7a","#d98f8f","#c7c1a8","#5f9ea0","#cf9f6a","#9aa6b5","#b88ac9","#8dbf9a","#d6b0a0"];
+const info=id=>A.find(a=>a[0]==id), color=id=>COL[A.findIndex(a=>a[0]==id)%COL.length];
+const PROFILES={prudent:["Prudent",{world:.3,bond:.7}],equilibre:["Équilibré",{world:.6,bond:.4}],dynamique:["Dynamique",{world:.8,em:.2}]};
+const WORDS={
+etf:["ETF (fonds indiciel)","Un panier qui contient des centaines ou des milliers de titres et suit un indice. Vous achetez le panier en une fois."],
+world:["MSCI World","Un indice de grandes et moyennes entreprises des pays développés. Les États-Unis y pèsent le plus lourd. Les pays émergents n'y sont pas."],
+sp500:["S&P 500","Un indice d'environ 500 grandes entreprises américaines."],
+action:["Action","Une part d'une seule entreprise. Elle peut beaucoup monter, beaucoup baisser, voire ne plus rien valoir."],
+obligations:["Obligations","Des prêts faits à des États ou à des entreprises, qui versent des intérêts. En général elles bougent moins que les actions, mais elles peuvent aussi baisser, surtout quand les taux montent."],
+scenario:["Scénario","Une hypothèse de rendement annuel : prudente, moyenne ou favorable. La réalité peut sortir de ces trois cas."],
+inflation:["Inflation","La hausse des prix. En la comptant, les montants futurs sont exprimés en pouvoir d'achat d'aujourd'hui."],
+krach:["Krach","Une chute forte et rapide de la bourse. Ici, elle est appliquée en une fois à la date choisie. Le compte épargne n'est pas touché."],
+profil:["Profils","Des exemples de mélange. Prudent : 30 % actions, 70 % obligations. Équilibré : 60 / 40. Dynamique : 100 % actions. Ils ne tiennent pas compte de votre situation et ne sont pas un conseil."]};
+const MONTH=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")})();
+
+// ---------- données enregistrées (nettoyées à la lecture) ----------
+const num=(v,lo,hi,d)=>{v=parseFloat(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+const D={mode:"sim",goal:100000,start:5000,monthly:200,years:20,asset:"world",scen:1,real:false,srate:1.5,infl:2.5,fee:.2,tob:.12,persons:1,crash:false,cyear:5,csize:35,wait:5};
+function cleanS(o){
+  o=o||{};const s={...D};
+  if(o.monthly==null&&o.yearly!=null)o={...o,monthly:Math.round(o.yearly/12)};
+  for(const [k,lo,hi] of [["goal",0,1e8],["start",0,1e8],["monthly",0,1e6],["years",1,40],["scen",0,2],["srate",0,10],["infl",0,15],["fee",0,5],["tob",0,2],["persons",1,2],["cyear",1,30],["csize",10,60],["wait",1,5]])s[k]=num(o[k],lo,hi,D[k]);
+  for(const k of ["years","scen","persons","cyear","wait"])s[k]=Math.round(s[k]);
+  s.mode=o.mode=="goal"?"goal":"sim";s.asset=R[o.asset]?o.asset:"world";s.real=o.real===true;s.crash=o.crash===true;
+  return s;
+}
+const line=(id,amount=0,monthly=0)=>({id,amount,date:"",monthly,since:""});
+function cleanLines(list,addM){
+  const seen=new Set(),out=[];
+  const total=list.reduce((a,l)=>a+num(l&&l.amount,0,1e8,0),0);
+  for(const l of list){
+    if(!l||!info(l.id)||seen.has(l.id))continue;seen.add(l.id);
+    const n=line(l.id,num(l.amount,0,1e8,0));
+    // ancienne version : un versement global, réparti selon les montants
+    n.monthly=l.monthly!=null?num(l.monthly,0,1e6,0):Math.round(addM*(total?n.amount/total:1/list.length));
+    if(/^\d{4}-\d\d-\d\d$/.test(l.date))n.date=l.date;
+    if(/^\d{4}-(0[1-9]|1[0-2])$/.test(l.since))n.since=l.since;
+    if(Array.isArray(l.r)&&l.r.length==3)n.r=l.r.map((v,k)=>num(v,-40,40,info(l.id)[4+k]));
+    out.push(n);
+  }
+  return out;
+}
+function cleanP(o){
+  if(!o||!Array.isArray(o.lines))return {lines:[line("world",3000,60),line("ndx",1000,20),line("ai",1000,20)],years:10,example:true,undo:null};
+  const addM=o.addM!=null?num(o.addM,0,1e6,0):num(o.add,0,1e7,0)/12;
+  return {lines:cleanLines(o.lines,addM),years:Math.round(num(o.years,1,30,10)),example:o.example===true,undo:Array.isArray(o.undo)?cleanLines(o.undo,0):null};
+}
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+let S=cleanS(load("eob")),P=cleanP(load("eob-pf")),PX=null;
+const save=()=>{try{localStorage.setItem("eob",JSON.stringify(S));localStorage.setItem("eob-pf",JSON.stringify(P))}catch(e){}};
+
+// ---------- calculs communs ----------
+const deflate=(v,months,p)=>p.real?v/Math.pow(1+p.infl/100,months/12):v;
+const crashAt=(p,m)=>p.crash&&m==p.cyear*12?1-p.csize/100:1;
+const yearInterest=(i,p)=>i-.15*Math.max(0,i-1020*p.persons);
+
+// ---------- simulateur ----------
+function simulate(p,monthly,scen,wait=0){
+  const t=p.tob/100,mf=Math.pow(1+(R[p.asset][scen]-p.fee)/100,1/12),out=[];
+  let sav=p.start,cash=wait?p.start:0,units=wait?0:p.start*(1-t),cost=units,paid=p.start,iS=0,iC=0;
+  for(let m=0;m<=p.years*12;m++){
+    if(m){
+      sav+=monthly;paid+=monthly;iS+=sav*p.srate/1200;
+      if(m<=wait*12){cash+=monthly;iC+=cash*p.srate/1200}
+      else{units=(units+monthly*(1-t))*mf;cost+=monthly*(1-t)}
+      units*=crashAt(p,m);
+      if(m%12==0){
+        sav+=yearInterest(iS,p);iS=0;
+        if(m<=wait*12){cash+=yearInterest(iC,p);iC=0}
+        if(wait&&m==wait*12){units=cash*(1-t);cost=units;cash=0}
+      }
+    }
+    if(m%12==0){
+      const inv=cash+units*(1-t)-.10*Math.max(0,units-cost-10000*p.persons);
+      out.push({y:m/12,paid:deflate(paid,m,p),sav:deflate(sav,m,p),inv:deflate(inv,m,p)});
+    }
+  }
+  return out;
+}
+function need(p,key,scen){
+  const end=a=>simulate(p,a,scen)[p.years][key];
+  if(end(0)>=p.goal)return 0;
+  let lo=0,hi=100;while(end(hi)<p.goal&&hi<1e9)hi*=2;
+  for(let i=0;i<50;i++){const m=(lo+hi)/2;end(m)<p.goal?lo=m:hi=m}
+  return Math.ceil(hi);
+}
+
+// ---------- graphiques ----------
+function chart(svg,series,{height,labels,mark,band,area}={}){
+  const W=Math.max(280,svg.clientWidth),H=height||Math.round(Math.min(340,Math.max(230,W*.6))),L=52,Rr=10,T=12,B=24,n=Math.max(1,series[0].v.length-1);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  const max=Math.max(1,...series.flatMap(s=>s.v)),mag=Math.pow(10,Math.floor(Math.log10(max/4))),step=[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*4>=max),top=step*Math.ceil(max/step);
+  const x=i=>L+(W-L-Rr)*i/n,y=v=>T+(H-T-B)*(1-v/top),pts=v=>v.map((a,i)=>x(i)+","+y(a));
+  const short=v=>v>=1e6?(v/1e6).toLocaleString("fr-BE")+" M€":v>=1000?(v/1000).toLocaleString("fr-BE")+" k€":v.toLocaleString("fr-BE")+" €";
+  let s="";
+  for(let v=0;v<=top+step/2;v+=step)s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`;
+  const k=Math.max(1,Math.ceil(n/(W<500?4:6))),ticks=[];for(let i=0;i<n-k/2;i+=k)ticks.push(i);ticks.push(n);
+  for(const i of ticks)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i==0?"start":i==n?"end":"middle"}">${labels(i)}</text>`;
+  if(area!=null){const l=series[area];s+=`<polygon fill="${l.c}" opacity=".14" points="${x(0)},${y(0)} ${pts(l.v).join(" ")} ${x(n)},${y(0)}"/>`}
+  if(band)s+=`<polygon fill="var(--inv)" opacity=".13" points="${[...pts(band[1]),...pts(band[0]).reverse()].join(" ")}"/>`;
+  for(const l of series)s+=`<polyline fill="none" stroke="${l.c}" stroke-width="2.5" ${l.dash?'stroke-dasharray="5 4"':""} points="${pts(l.v).join(" ")}"/>`;
+  if(mark!=null){s+=`<line x1="${x(mark)}" x2="${x(mark)}" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-dasharray="2 3"/>`;for(const l of series)s+=`<circle cx="${x(mark)}" cy="${y(l.v[mark])}" r="4" fill="${l.c}"/>`}
+  svg.innerHTML=s;
+}
+const yearLabel=i=>i?ans(i):"Auj.";
+
+let data=[],sel=null,paidLabel="versé";
+function drawSim(){
+  const n=data.length-1,i=sel==null?n:Math.min(sel,n),d=data[i];
+  chart($("chart"),[{v:data.map(d=>d.paid),c:"var(--dep)",dash:1},{v:data.map(d=>d.sav),c:"var(--sav)"},{v:data.map(d=>d.inv),c:"var(--inv)"}],{labels:yearLabel,mark:i,area:2});
+  $("tip").innerHTML=`<b>${i?"Après "+ans(i):"Aujourd'hui"}</b> · ${paidLabel} ${eur(d.paid)} · <span class="s">épargne ${eur(d.sav)}</span> · <span class="i">bourse ${eur(d.inv)}</span><br><span class="mut">Touchez le graphique pour parcourir les années.</span>`;
+}
+function renderSim(){
+  const goal=S.mode=="goal";
+  $("goalBox").hidden=!goal;$("yBox").hidden=goal;
+  for(const g of ["mode","scen"])for(const b of $(g).children)b.setAttribute("aria-pressed",String(b.dataset.v==S[g]));
+  $("yv").textContent=ans(S.years);
+  $("scInfo").textContent=`Rendement supposé : ${pct(R[S.asset][S.scen])} par an avant frais.`+(S.scen==2&&S.years>10?" Tenir ce rythme aussi longtemps est peu probable.":"");
+  const when=" dans "+ans(S.years),real=S.real?" (en euros d'aujourd'hui)":"";
+  const as=goal?need(S,"sav",S.scen):S.monthly,ai=goal?need(S,"inv",S.scen):S.monthly;
+  const ds=simulate(S,as,S.scen),di=simulate(S,ai,S.scen);
+  data=ds.map((d,i)=>({paid:goal?di[i].paid:d.paid,sav:d.sav,inv:di[i].inv}));
+  paidLabel=goal?"versé (plan bourse)":"versé";
+  const e=data[S.years],crashNote=S.crash?(S.cyear<=S.years?` Krach de ${S.csize} % compté dans ${ans(S.cyear)}.`:" Le krach choisi tombe après la fin de la durée."):"";
+  if(goal){
+    $("rt").textContent="À épargner par mois pour avoir "+eur(S.goal)+when+real;
+    $("rs").textContent=eur(as);$("ri").textContent=eur(ai);
+    $("ss").textContent="par mois, soit "+eur(as*12)+" par an";$("si").textContent="par mois, soit "+eur(ai*12)+" par an";
+    $("gap").textContent=(as==0&&ai==0?"Votre montant de départ suffit dans les deux cas.":ai<as?`En investissant, vous épargnez ${eur(as-ai)} de moins par mois dans ce scénario.`:ai>as?`Dans ce scénario, la bourse demande ${eur(ai-as)} de plus par mois que l'épargne.`:"Les deux demandent le même effort.")+crashNote;
+  }else{
+    $("rt").textContent="Ce que vous auriez"+when+real;
+    $("rs").textContent=eur(e.sav);$("ri").textContent=eur(e.inv);
+    const g=v=>signed(v-e.paid)+(S.real?" de pouvoir d'achat":v>=e.paid?" de gain":" de perte");
+    $("ss").textContent=g(e.sav);$("si").textContent=g(e.inv);
+    const x=e.inv-e.sav;
+    $("gap").textContent=`Argent versé : ${eur(e.paid)}${S.real?" (valeur actuelle)":""}. `+(x>=0?`Investir rapporte ${eur(x)} de plus que l'épargne.`:`Investir laisse ${eur(-x)} de moins que l'épargne.`)+crashNote;
+  }
+  $("mini").innerHTML=goal?`<div><span class="s">Épargne / mois</span><b class="s">${eur(as)}</b></div><div><span class="i">Bourse / mois</span><b class="i">${eur(ai)}</b></div>`:`<div><span class="s">Épargne</span><b class="s">${eur(e.sav)}</b></div><div><span class="i">Bourse</span><b class="i">${eur(e.inv)}</b></div>`;
+  const bv=goal?[as,ai]:[e.sav,e.inv],bm=Math.max(1,...bv,goal?0:e.paid),tick=goal?"":`<u style="left:${Math.min(99,100*e.paid/bm)}%"></u>`;
+  $("bars").innerHTML=[["Épargne",bv[0],"var(--sav)"],["Bourse",bv[1],"var(--inv)"]].map(([n,v,c])=>`<div class="br"><span>${n}<em style="color:${c}">${eur(v)}${goal?" / mois":""}</em></span><div class="bt"><i style="width:${100*v/bm}%;background:${c}"></i>${tick}</div></div>`).join("")+(goal?"":`<p class="mut">Le trait blanc marque l'argent versé : ${eur(e.paid)}.</p>`);
+  // coût de l'attente
+  $("waitBox").hidden=goal||S.years<2;
+  if(!$("waitBox").hidden){
+    const w=S.wait<S.years?S.wait:1;
+    for(const b of $("wait").children){b.hidden=+b.dataset.v>=S.years;b.setAttribute("aria-pressed",String(+b.dataset.v==w))}
+    const late=simulate(S,S.monthly,S.scen,w)[S.years].inv,diff=e.inv-late;
+    $("waitTxt").innerHTML=`En commençant dans ${ans(w)}, vous auriez <b>${eur(late)}</b>, soit <b class="${diff>=0?"down":"up"}">${eur(Math.abs(diff))} de ${diff>=0?"moins":"plus"}</b> qu'en commençant aujourd'hui.`+(diff<0?(S.crash?" Ici l'attente paraît favorable à cause du krach choisi. Dans la réalité, personne n'en connaît la date.":" Ici l'attente est favorable parce que le scénario est défavorable à la bourse."):"");
+  }
+  $("cmp").innerHTML=`<tr><th>Scénario</th><th>Taux</th><th>${goal?"Par mois":"Résultat"}</th><th>${goal?"Épargne":"Écart"}</th></tr>`+["Pessimiste","Rationnel","Optimiste"].map((nm,k)=>{
+    let a,b;if(goal){a=eur(need(S,"inv",k));b=eur(as)}else{const v=simulate(S,S.monthly,k)[S.years].inv;a=eur(v);b=signed(v-e.sav)}
+    return `<tr class="${k==S.scen?"on":""}"><td>${nm}</td><td>${pct(R[S.asset][k])}</td><td>${a}</td><td>${b}</td></tr>`}).join("");
+  $("tbl").innerHTML="<tr><th>Année</th><th>Versé</th><th>Épargne</th><th>Bourse</th></tr>"+data.map((d,i)=>`<tr><td>${i}</td><td>${eur(d.paid)}</td><td>${eur(d.sav)}</td><td>${eur(d.inv)}</td></tr>`).join("");
+  document.querySelector("#p1 .legend .d").textContent=goal?"Argent versé (plan bourse)":"Argent versé";
+  drawSim();
+}
+
+// ---------- portefeuille : passé ----------
+const rates=l=>l.r||info(l.id).slice(4);
+function monthList(from,to){const out=[];let [y,m]=from.split("-").map(Number);while(out.length<600){const k=y+"-"+String(m).padStart(2,"0");if(k>to)break;out.push(k);if(++m>12){m=1;y++}}return out}
+const lastIdx=(d,date)=>{let lo=0,hi=d.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(d[m]<=date){r=m;lo=m+1}else hi=m-1}return r};
+// chaque achat : montant, date et nombre de parts obtenues
+function lineHistory(l){
+  const months=l.monthly&&l.since?monthList(l.since,MONTH):[];
+  const invested=l.amount+l.monthly*months.length;
+  const s=PX&&PX.series&&PX.series[info(l.id)[3]];
+  const base={invested,value:invested,live:false,buys:[]};
+  if(!s||!s.p.length)return base;
+  const n=s.p.length-1,day=n?s.p[n]/s.p[n-1]-1:0;base.day=day;
+  const buys=[];
+  if(l.amount){
+    if(!l.date)return {...base,note:"Indiquez la date d'achat du montant de départ pour suivre la valeur."};
+    if(l.date<s.d[0])return {...base,note:"Date d'achat antérieure à l'historique disponible."};
+    buys.push({amount:l.amount,date:l.date,price:s.p[Math.max(0,lastIdx(s.d,l.date))]});
+  }
+  if(months.length){
+    if(months[0]<s.d[0].slice(0,7))return {...base,note:"Versements antérieurs à l'historique disponible."};
+    for(const mo of months){
+      // premier cours du mois ; à défaut, le dernier connu
+      const i=Math.min(n,lastIdx(s.d,mo+"-00")+1);
+      buys.push({amount:l.monthly,date:mo+"-01",price:s.p[i]});
+    }
+  }
+  if(!buys.length)return {...base,note:l.monthly?"Indiquez « Depuis » si ces versements ont déjà commencé.":""};
+  for(const b of buys)b.units=b.amount/b.price;
+  const units=buys.reduce((a,b)=>a+b.units,0);
+  return {invested,value:units*s.p[n],live:true,day,dayAbs:units*(s.p[n]-s.p[Math.max(0,n-1)]),buys,series:s};
+}
+function pastCurve(tracked){
+  const first=tracked.flatMap(h=>h.buys.map(b=>b.date)).sort()[0];
+  if(!first)return null;
+  const months=monthList(first.slice(0,7),PX.updated.slice(0,7)),value=[],invested=[],keys=[];
+  for(const mo of months){
+    let v=0,c=0;const end=mo+"-31";
+    for(const h of tracked){
+      const i=lastIdx(h.series.d,end);
+      for(const b of h.buys)if(b.date<=end&&b.date<=PX.updated){v+=b.units*h.series.p[Math.max(0,i)];c+=b.amount}
+    }
+    value.push(v);invested.push(c);keys.push(mo);
+  }
+  if(value.length==1){value.unshift(value[0]);invested.unshift(invested[0]);keys.unshift(keys[0])}
+  return {value,invested,keys};
+}
+
+// ---------- portefeuille : projection ----------
+function project(hist,k){
+  const rows=P.lines.map((l,j)=>{const t=info(l.id)[2];return {t,v:hist[j].value,cost:hist[j].invested,add:l.monthly,mf:Math.pow(1+(rates(l)[k]-(t=="E"?.2:t=="O"?.1:0))/100,1/12),tob:t=="A"?.0035:.0012}});
+  const out=[];
+  for(let m=0;m<=P.years*12;m++){
+    if(m)for(const x of rows){x.v=(x.v+x.add*(1-x.tob))*x.mf;x.cost+=x.add;if(x.t!="O")x.v*=crashAt(S,m)}
+    if(m%12==0){
+      let net=0,gE=0,gO=0;
+      for(const x of rows){const g=x.v*(1-x.tob);net+=m?g:x.v;if(x.t=="O")gO+=g-x.cost;else gE+=g-x.cost}
+      if(m)net-=.10*Math.max(0,gE-10000*S.persons)+.30*Math.max(0,gO);
+      out.push(deflate(net,m,S));
+    }
+  }
+  return out;
+}
+function savingsPath(total,add){
+  let v=total,i=0;const out=[v],paid=[v];let c=total;
+  for(let m=1;m<=P.years*12;m++){v+=add;c+=add;i+=v*S.srate/1200;if(m%12==0){v+=yearInterest(i,S);i=0;out.push(deflate(v,m,S));paid.push(deflate(c,m,S))}}
+  return {v:out,paid};
+}
+const dpct=v=>`<span class="${v>=0?"up":"down"}">${v>=0?"+":"−"}${pct(Math.abs(v*100))}</span>`;
+function renderChips(){
+  for(const t of ["E","O","A"])$("c"+t).innerHTML=A.filter(a=>a[2]==t).map(a=>`<button data-id="${a[0]}" aria-pressed="${P.lines.some(l=>l.id==a[0])}">${a[1]}</button>`).join("");
+  $("undo").hidden=!P.undo;
+}
+function renderLines(){
+  $("lines").innerHTML=P.lines.length?P.lines.map(l=>{const a=info(l.id),r=rates(l),i=l.id;return `<div class="line" data-id="${i}">
+  <div class="h"><b><span class="dot" style="background:${color(i)}"></span>${a[1]}</b><button class="x" aria-label="Retirer ${a[1]}">×</button></div>
+  <div class="two"><div><label for="am-${i}">Montant en une fois (€)</label><input id="am-${i}" data-f="amount" type="number" min="0" step="100" inputmode="decimal" value="${l.amount}"></div>
+  <div><label for="dt-${i}">Acheté le</label><input id="dt-${i}" data-f="date" type="date" value="${l.date}"></div>
+  <div><label for="mo-${i}">Versement par mois (€)</label><input id="mo-${i}" data-f="monthly" type="number" min="0" step="10" inputmode="decimal" value="${l.monthly}"></div>
+  <div><label for="si-${i}">Versé depuis (mois)</label><input id="si-${i}" data-f="since" type="month" max="${MONTH}" placeholder="AAAA-MM" value="${l.since}"></div></div>
+  <p class="mut" id="q-${i}" style="margin-top:6px"></p>
+  <details><summary class="mut">Modifier les scénarios (% par an)</summary><div class="two" style="grid-template-columns:1fr 1fr 1fr">${["Pessim.","Ration.","Optim."].map((n,k)=>`<div><label for="r${k}-${i}">${n}</label><input id="r${k}-${i}" data-f="r${k}" type="number" step="0.5" value="${r[k]}"></div>`).join("")}</div></details></div>`}).join(""):'<p class="mut">Aucune ligne. Ajoutez un placement ci-dessus.</p>';
+}
+function renderPf(){
+  const hist=P.lines.map(lineHistory),sum=f=>hist.reduce((a,h)=>a+f(h),0);
+  const total=sum(h=>h.value),inv=sum(h=>h.invested),monthly=P.lines.reduce((a,l)=>a+l.monthly,0);
+  const tracked=hist.filter(h=>h.live),gain=tracked.reduce((a,h)=>a+h.value-h.invested,0),day=tracked.reduce((a,h)=>a+h.dayAbs,0);
+  $("now").innerHTML=`<b class="big">${eur(total)}</b><p class="mut">Investi à ce jour : ${eur(inv)}</p>`+(tracked.length?`<p>Depuis vos achats : <b class="${gain>=0?"up":"down"}">${signed(gain)}</b> · dernière séance : <b class="${day>=0?"up":"down"}">${signed(day)}</b></p>`:"");
+  $("asof").textContent=(P.example?"Exemple à remplacer par vos montants. ":"")+(PX?`Cours de clôture jusqu'au ${new Date(PX.updated).toLocaleDateString("fr-BE")}. ${tracked.length} ligne(s) sur ${hist.length} suivie(s) ; les autres comptent au montant investi.`:"Cours quotidiens non disponibles dans cette version : les montants investis sont affichés.")+" Valeurs d'aujourd'hui avant taxes et frais.";
+  $("mtotal").innerHTML=monthly?`Total versé chaque mois : <b>${eur(monthly)}</b> · `+P.lines.filter(l=>l.monthly).map(l=>`${info(l.id)[1]} ${Math.round(100*l.monthly/monthly)} %`).join(", "):"Aucun versement mensuel pour l'instant.";
+  hist.forEach((h,j)=>{const el=$("q-"+P.lines[j].id);if(el)el.innerHTML=(h.invested?`Investi à ce jour : ${eur(h.invested)}. `:"")+(h.live?`Vaut ${eur(h.value)} (${dpct(h.value/h.invested-1)}). `:h.note?h.note+" ":"")+(h.day!==undefined?`Dernière séance : ${dpct(h.day)}`:"")});
+  // passé
+  const past=PX&&tracked.length?pastCurve(tracked):null;
+  $("hchart").style.display=past?"":"none";$("hleg").hidden=!past;
+  if(past)chart($("hchart"),[{v:past.invested,c:"var(--dep)",dash:1},{v:past.value,c:"var(--inv)"}],{height:220,area:1,labels:i=>past.keys[i].slice(5)+"/"+past.keys[i].slice(2,4)});
+  $("hnote").textContent=past?"Un point par mois, pour les lignes suivies. Les versements sont supposés faits au premier cours du mois, sans frais.":PX?"Indiquez vos dates d'achat pour voir ce graphique.":"Ce graphique apparaît dans la version en ligne, qui reçoit les cours.";
+  // répartition
+  const weights=total?hist.map(h=>h.value):P.lines.map(l=>l.monthly),sw=weights.reduce((a,b)=>a+b,0);
+  $("allocBox").hidden=$("projBox").hidden=!sw;
+  let off=0;
+  $("alloc").innerHTML=sw?`<svg width="130" height="130" viewBox="0 0 42 42" role="img" aria-label="Répartition">${P.lines.map((l,j)=>{const f=100*weights[j]/sw,c=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${color(l.id)}" stroke-width="7" stroke-dasharray="${f} ${100-f}" stroke-dashoffset="${25-off}"/>`;off+=f;return c}).join("")}</svg><ul>${P.lines.map((l,j)=>`<li><span class="dot" style="background:${color(l.id)}"></span>${info(l.id)[1]} <b>${Math.round(100*weights[j]/sw)} %</b></li>`).join("")}</ul>`:"";
+  const big=P.lines.find((l,j)=>info(l.id)[2]=="A"&&weights[j]/sw>.2);
+  $("warn").textContent=big?`${info(big.id)[1]} pèse plus de 20 % : le résultat dépend beaucoup d'une seule entreprise.`:"";
+  $("pyv").textContent=ans(P.years);
+  $("mini").innerHTML=`<div><span>Aujourd'hui</span><b>${eur(total)}</b></div><div><span class="i">Dans ${ans(P.years)}</span><b class="i">…</b></div>`;
+  if(!sw)return;
+  const curves=[0,1,2].map(k=>project(hist,k)),sv=savingsPath(total,monthly);
+  curves.forEach((c,k)=>$("q"+k).textContent=eur(c[P.years]));
+  $("mini").lastElementChild.lastElementChild.textContent=eur(curves[1][P.years]);
+  $("mini").lastElementChild.firstElementChild.textContent="Dans "+ans(P.years);
+  $("ptitle").textContent="Dans "+ans(P.years)+", selon Claude";
+  $("pnote").textContent=`Ligne pointillée : le même argent sur un compte épargne à ${pct(S.srate)}, soit ${eur(sv.v[P.years])}. Argent mis au total : ${eur(inv+monthly*12*P.years)}. Montants nets, ${S.real?"en euros d'aujourd'hui":"sans correction de l'inflation"}.`+(S.crash?(S.cyear<=P.years?` Krach de ${S.csize} % dans ${ans(S.cyear)}.`:" Le krach choisi tombe après la fin de la projection."):"");
+  chart($("pchart"),[{v:curves[0],c:"var(--bad)"},{v:curves[1],c:"var(--inv)"},{v:curves[2],c:"var(--opt)"},{v:sv.v,c:"var(--dep)",dash:1}],{height:250,labels:yearLabel,band:[curves[0],curves[2]]});
+}
+
+// ---------- interactions ----------
+let second=false;
+function render(){
+  $("crashBox").hidden=!S.crash;$("cyv").textContent=ans(S.cyear);$("csv").textContent=S.csize+" %";
+  save();second?renderPf():renderSim();
+}
+const FIELDS=["goal","start","monthly","years","asset","real","srate","infl","fee","tob","persons","crash","cyear","csize"];
+function fill(){for(const id of FIELDS){const el=$(id);el.type=="checkbox"?el.checked=S[id]:el.value=S[id]}$("pyears").value=P.years}
+for(const id of FIELDS)$(id).addEventListener("input",()=>{
+  const el=$(id);S=cleanS({...S,[id]:el.type=="checkbox"?el.checked:el.value===""?0:el.value});render()});
+for(const g of ["mode","scen","wait"])$(g).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[g]=g=="mode"?b.dataset.v:+b.dataset.v;render()});
+function pick(e){const r=$("chart").getBoundingClientRect();sel=Math.round(Math.min(1,Math.max(0,(e.clientX-r.left-52)/(r.width-62)))*S.years);drawSim()}
+$("chart").addEventListener("pointerdown",pick);
+$("chart").addEventListener("pointermove",e=>{if(e.pointerType=="mouse"||e.buttons)pick(e)});
+
+function changed(){P.example=false;renderChips();renderLines();render()}
+function toggle(id){const i=P.lines.findIndex(l=>l.id==id);i<0?P.lines.push(line(id,0,50)):P.lines.splice(i,1);changed()}
+for(const c of ["cE","cO","cA"])$(c).addEventListener("click",e=>{const b=e.target.closest("button");if(b)toggle(b.dataset.id)});
+$("lines").addEventListener("click",e=>{if(e.target.closest(".x"))toggle(e.target.closest(".line").dataset.id)});
+$("lines").addEventListener("input",e=>{
+  const f=e.target.dataset.f;if(!f)return;
+  const l=P.lines.find(l=>l.id==e.target.closest(".line").dataset.id),v=e.target.value;
+  if(f=="date")l.date=v;
+  else if(f=="since")l.since=/^\d{4}-(0[1-9]|1[0-2])$/.test(v)&&v<=MONTH?v:"";
+  else if(f=="amount")l.amount=num(v,0,1e8,0);
+  else if(f=="monthly")l.monthly=num(v,0,1e6,0);
+  else{l.r=[...rates(l)];l.r[+f[1]]=num(v,-40,40,0)}
+  P.example=false;render();
+});
+$("pyears").addEventListener("input",e=>{P.years=+e.target.value;render()});
+
+let pending=null;
+$("profiles").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;pending=b.dataset.p;
+  const w=PROFILES[pending][1];
+  $("confirmTxt").textContent=`Profil ${PROFILES[pending][0]} : ${Object.entries(w).map(([id,v])=>Math.round(v*100)+" % "+info(id)[1]).join(", ")}. Vos totaux (en une fois et par mois) sont répartis ainsi. Les dates d'achat sont effacées. Vous pourrez revenir en arrière.`;
+  $("confirm").hidden=false;
+});
+$("no").onclick=()=>$("confirm").hidden=true;
+$("yes").onclick=()=>{
+  const amount=P.lines.reduce((a,l)=>a+l.amount,0),monthly=P.lines.reduce((a,l)=>a+l.monthly,0);
+  if(!P.undo)P.undo=P.lines;
+  P.lines=Object.entries(PROFILES[pending][1]).map(([id,w])=>line(id,Math.round(amount*w),Math.round(monthly*w)));
+  $("confirm").hidden=true;changed();
+};
+$("undo").onclick=()=>{P.lines=P.undo;P.undo=null;changed()};
+
+// sauvegarde
+$("mk").onclick=()=>{$("code").value="EOB1."+btoa(unescape(encodeURIComponent(JSON.stringify({S,P}))));$("bmsg").textContent="Code créé. Copiez-le et gardez-le en lieu sûr."};
+$("cp").onclick=()=>{
+  const t=$("code");if(!t.value){$("bmsg").textContent="Créez d'abord le code.";return}
+  const manual=()=>{t.focus();t.select();$("bmsg").textContent="Copie automatique impossible : le code est sélectionné, copiez-le."};
+  try{navigator.clipboard.writeText(t.value).then(()=>$("bmsg").textContent="Code copié.",manual)}catch(e){manual()}
+};
+let armed="";
+$("restore").onclick=()=>{
+  const t=$("code").value.replace(/\s/g,"");let o;
+  try{if(!t.startsWith("EOB1."))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));if(!o.P||!Array.isArray(o.P.lines))throw 0}
+  catch(e){$("bmsg").textContent="Ce code n'est pas valide. Collez-le en entier.";return}
+  if(armed!=t){armed=t;$("bmsg").textContent="Vos données actuelles seront remplacées. Touchez à nouveau « Restaurer » pour confirmer.";return}
+  armed="";S=cleanS(o.S);P=cleanP(o.P);fill();changed();$("bmsg").textContent="Données restaurées.";
+};
+
+// lexique
+document.addEventListener("click",e=>{const b=e.target.closest(".q,.w");if(!b)return;e.preventDefault();const w=WORDS[b.dataset.t];$("glt").textContent=w[0];$("glx").textContent=w[1];$("gl").showModal()});
+$("glc").onclick=()=>$("gl").close();
+
+function tab(v,write){
+  second=v;$("p1").hidden=v;$("p2").hidden=!v;
+  $("t1").setAttribute("aria-selected",String(!v));$("t2").setAttribute("aria-selected",String(v));
+  if(write)try{window.history.replaceState(null,"",v?"#portefeuille":"#simulateur")}catch(e){}
+  render();
+}
+$("t1").onclick=()=>tab(false,true);$("t2").onclick=()=>tab(true,true);
+addEventListener("hashchange",()=>tab(location.hash=="#portefeuille"));
+addEventListener("resize",()=>second?renderPf():drawSim());
+fill();renderChips();renderLines();tab(location.hash=="#portefeuille");
+// la version hébergée contient prices.json, mis à jour chaque soir
+if(window.EOB_HOSTED)fetch("prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.updated){PX=j;if(second)renderPf()}}).catch(()=>{});
+
+(function(){
+  const b=$("theme"),de=document.documentElement;
+  const set=t=>{de.dataset.theme=t;b.textContent=t=="light"?"Thème sombre":"Thème clair"};
+  let t=null;try{t=localStorage.getItem("eob-theme")}catch(e){}
+  set(t=="light"||t=="dark"?t:(de.dataset.theme=="light"?"light":"dark"));
+  b.onclick=()=>{const n=de.dataset.theme=="light"?"dark":"light";set(n);try{localStorage.setItem("eob-theme",n)}catch(e){}};
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>

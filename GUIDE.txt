@@ -1,0 +1,56 @@
+EPARGNE OU BOURSE - METTRE L'APPLICATION EN LIGNE ET L'INSTALLER SUR LES TELEPHONES
+
+Comptez 20 à 30 minutes, de préférence sur un ordinateur. Tout est gratuit.
+
+A. PREPARER
+1. Décompressez le fichier "Epargne ou Bourse v6.zip". Vous obtenez : index.html, manifest.webmanifest,
+   sw.js, trois icônes (icon-180/192/512.png), update_prices.py, cours.yml et ce guide.
+
+B. METTRE LES FICHIERS SUR GITHUB
+2. Créez un compte gratuit sur github.com (Sign up) et confirmez votre adresse e-mail.
+3. En haut à droite, "+" puis "New repository".
+   - Repository name : epargne-bourse
+   - Choisissez "Public" (obligatoire pour l'hébergement gratuit)
+   - Cliquez "Create repository".
+4. Sur la page du dépôt, cliquez "uploading an existing file". Glissez TOUS les fichiers décompressés
+   (pas le zip lui-même). Cliquez "Commit changes". Vérifiez que index.html est bien à la racine.
+5. Cliquez "Add file" puis "Create new file". Dans la case du nom, tapez exactement :
+   .github/workflows/cours.yml
+   (en tapant les "/", GitHub crée les dossiers). Ouvrez le fichier cours.yml sur votre ordinateur avec
+   un éditeur de texte, copiez tout son contenu, collez-le dans la grande zone, puis "Commit changes".
+6. Dans le dépôt : Settings > Actions > General > "Workflow permissions" : choisissez
+   "Read and write permissions" puis Save.
+
+C. LANCER LA MISE A JOUR DES COURS
+7. Onglet "Actions". Si GitHub affiche un bouton pour activer les workflows, activez-les.
+   Cliquez "Cours du jour" à gauche, puis "Run workflow" > "Run workflow".
+8. Attendez 1 à 2 minutes : une coche verte apparaît. Un fichier prices.json apparaît alors dans le dépôt.
+   En cas de croix rouge : ouvrez l'exécution, copiez le message d'erreur et envoyez-le à Claude.
+   Ensuite la mise à jour se fait seule chaque soir de semaine, vers 23 h 30 (heure belge).
+
+D. PUBLIER LE SITE
+9. Settings > Pages. Sous "Build and deployment" : Source = "Deploy from a branch",
+   Branch = "main", dossier "/ (root)", puis Save.
+10. Après 1 à 3 minutes, l'adresse apparaît en haut de cette page :
+    https://VOTRE-NOM.github.io/epargne-bourse/
+    Ouvrez-la dans le navigateur de votre téléphone. Sous "Valeur du portefeuille", la ligne
+    "Cours de clôture jusqu'au ..." confirme que les cours arrivent.
+
+E. INSTALLER SUR CHAQUE TELEPHONE OU TABLETTE
+- iPhone / iPad : ouvrez l'adresse dans Safari > bouton Partager > "Sur l'écran d'accueil" > Ajouter.
+- Android : ouvrez l'adresse dans Chrome > menu (trois points) > "Installer l'application" ou
+  "Ajouter à l'écran d'accueil".
+Envoyez simplement l'adresse à vos proches : chacun l'installe de la même façon.
+
+F. SAVOIR
+- Chaque appareil garde son propre portefeuille (rien n'est envoyé sur Internet). Pour copier le vôtre
+  sur un autre appareil : onglet Mon portefeuille > "Sauvegarder ou transférer" > Créer mon code >
+  Copier, puis collez-le sur l'autre appareil et touchez "Restaurer".
+- Le site est public : toute personne qui connaît l'adresse peut l'ouvrir, mais ne voit jamais vos montants.
+- Valeur à jour : elle se recalcule à chaque ouverture de l'application avec les derniers cours de clôture
+  (pas de temps réel, pas de changement le week-end). Il faut une connexion Internet pour la mettre à jour.
+- Les cours viennent de Yahoo Finance via l'outil gratuit non officiel "yfinance", qui peut cesser de
+  fonctionner. Si la date affichée ne bouge plus, relancez "Cours du jour" dans l'onglet Actions.
+- GitHub peut mettre en pause une tâche planifiée après une longue inactivité : réactivez-la dans Actions.
+- Pour une nouvelle version : remplacez TOUS les fichiers du dépôt (Add file > Upload files), puis
+  relancez "Cours du jour". Si l'ancien aspect reste affiché, fermez complètement l'application et rouvrez-la.
