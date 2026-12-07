@@ -3,8 +3,10 @@ import json
 import yfinance as yf
 
 SYMBOLS = ["AGGH.AS","IWDA.AS","SXR8.DE","SXRV.DE","EMIM.AS","IMAE.AS","NVDA","MSFT","GOOGL","AMZN","AAPL","MA",
-           "ASML.AS","BNP.PA","AI.PA","TTE.PA","MC.PA","KBC.BR"]
-USD = {"NVDA","MSFT","GOOGL","AMZN","AAPL","MA"}
+           "ASML.AS","BNP.PA","AI.PA","TTE.PA","MC.PA","KBC.BR",
+           "IUSN.DE","IGLN.L","TTWO","NDAQ","1810.HK","1211.HK"]
+USD = {"NVDA","MSFT","GOOGL","AMZN","AAPL","MA","IGLN.L","TTWO","NDAQ"}
+HKD = {"1810.HK","1211.HK"}
 
 def closes(symbol):
     # auto_adjust : dividendes et divisions d'actions pris en compte
@@ -13,13 +15,24 @@ def closes(symbol):
 def by_day(s):
     return {d.strftime("%Y-%m-%d"): float(v) for d, v in s.items()}
 
-fx = by_day(closes("EURUSD=X"))          # dollars pour 1 euro
-fx_days = sorted(fx)
+def rate(pair):
+    try:
+        r = by_day(closes(pair))
+        return r, sorted(r)
+    except Exception as e:
+        print("Taux indisponible", pair, e)
+        return None, []
+
+fx_usd, fx_usd_days = rate("EURUSD=X")   # dollars pour 1 euro
+fx_hkd, fx_hkd_days = rate("EURHKD=X")   # dollars de Hong Kong pour 1 euro
 series, failed = {}, []
 for sym in SYMBOLS:
     try:
         data = by_day(closes(sym))
-        if sym in USD:
+        if sym in USD or sym in HKD:
+            fx, fx_days = (fx_usd, fx_usd_days) if sym in USD else (fx_hkd, fx_hkd_days)
+            if not fx:
+                raise ValueError("taux de change indisponible")
             out, i = {}, 0
             for day in sorted(data):
                 while i + 1 < len(fx_days) and fx_days[i + 1] <= day:

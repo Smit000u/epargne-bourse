@@ -238,8 +238,10 @@ const A=[
 ["bond","Obligations monde","O","AGGH.AS",0.5,3.5,4.5],
 ["nvda","Nvidia","A","NVDA",-12,8,22],["msft","Microsoft","A","MSFT",-3,8,14],["googl","Alphabet","A","GOOGL",-4,8,15],["amzn","Amazon","A","AMZN",-4,8,15],
 ["aapl","Apple","A","AAPL",-3,7,13],["ma","Mastercard","A","MA",-2,8,14],["asml","ASML","A","ASML.AS",-7,8,17],["bnp","BNP Paribas","A","BNP.PA",-5,7,12],
-["ai","Air Liquide","A","AI.PA",0,7,11],["tte","TotalEnergies","A","TTE.PA",-4,6,11],["mc","LVMH","A","MC.PA",-5,7,13],["kbc","KBC","A","KBC.BR",-4,7,12]];
-const COL=["#8cc5b0","#dba15a","#8fa8d6","#c98fb0","#d9795e","#b9c46a","#6fb3c4","#e0b98a","#a595d6","#7fae7a","#d98f8f","#c7c1a8","#5f9ea0","#cf9f6a","#9aa6b5","#b88ac9","#8dbf9a","#d6b0a0"];
+["ai","Air Liquide","A","AI.PA",0,7,11],["tte","TotalEnergies","A","TTE.PA",-4,6,11],["mc","LVMH","A","MC.PA",-5,7,13],["kbc","KBC","A","KBC.BR",-4,7,12],
+["small","MSCI World Small Cap","E","IUSN.DE",-2,6.5,11],["gold","Or physique (ETC)","E","IGLN.L",-3,2.5,7],
+["ttwo","Take-Two Interactive","A","TTWO",-6,7,14],["ndaq","Nasdaq Inc.","A","NDAQ",-4,8,13],["xiaomi","Xiaomi","A","1810.HK",-12,8,22],["byd","BYD","A","1211.HK",-12,7,20]];
+const COL=["#8cc5b0","#dba15a","#8fa8d6","#c98fb0","#d9795e","#b9c46a","#6fb3c4","#e0b98a","#a595d6","#7fae7a","#d98f8f","#c7c1a8","#5f9ea0","#cf9f6a","#9aa6b5","#b88ac9","#8dbf9a","#d6b0a0","#9bc4d9","#e3c26f","#c4a1d6","#8fcf9f","#e59a7a","#a9b7e0"];
 const info=id=>A.find(a=>a[0]==id), color=id=>COL[A.findIndex(a=>a[0]==id)%COL.length];
 const PROFILES={prudent:["Prudent",{world:.3,bond:.7}],equilibre:["Équilibré",{world:.6,bond:.4}],dynamique:["Dynamique",{world:.8,em:.2}]};
 const WORDS={
@@ -265,7 +267,7 @@ function cleanS(o){
   s.mode=o.mode=="goal"?"goal":"sim";s.asset=R[o.asset]?o.asset:"world";s.real=o.real===true;s.crash=o.crash===true;
   return s;
 }
-const line=(id,amount=0,monthly=0)=>({id,amount,date:"",monthly,since:""});
+const line=(id,amount=0,monthly=0)=>({id,amount,date:"",monthly,since:"",cur:0,curDate:""});
 function cleanLines(list,addM){
   const seen=new Set(),out=[];
   const total=list.reduce((a,l)=>a+num(l&&l.amount,0,1e8,0),0);
@@ -275,6 +277,7 @@ function cleanLines(list,addM){
     // ancienne version : un versement global, réparti selon les montants
     n.monthly=l.monthly!=null?num(l.monthly,0,1e6,0):Math.round(addM*(total?n.amount/total:1/list.length));
     if(/^\d{4}-\d\d-\d\d$/.test(l.date))n.date=l.date;
+    n.cur=num(l.cur,0,1e8,0);if(/^\d{4}-\d\d-\d\d$/.test(l.curDate))n.curDate=l.curDate;
     if(/^\d{4}-(0[1-9]|1[0-2])$/.test(l.since))n.since=l.since;
     if(Array.isArray(l.r)&&l.r.length==3)n.r=l.r.map((v,k)=>num(v,-40,40,info(l.id)[4+k]));
     out.push(n);
@@ -405,6 +408,12 @@ function lineHistory(l){
   const invested=l.amount+l.monthly*months.length;
   const s=PX&&PX.series&&PX.series[info(l.id)[3]];
   const base={invested,value:invested,live:false,buys:[]};
+  if(l.cur>0){
+    base.value=l.cur;
+    if(!s||!s.p.length||!l.curDate)return {...base,note:"Valeur de votre relevé."};
+    const n=s.p.length-1,i=Math.max(0,lastIdx(s.d,l.curDate));
+    return {...base,value:l.cur*s.p[n]/s.p[i],live:true,day:n?s.p[n]/s.p[n-1]-1:0,dayAbs:n?l.cur*s.p[n]/s.p[i]*(1-s.p[n-1]/s.p[n]):0,buys:[],series:s};
+  }
   if(!s||!s.p.length)return base;
   const n=s.p.length-1,day=n?s.p[n]/s.p[n-1]-1:0;base.day=day;
   const buys=[];
@@ -475,6 +484,7 @@ function renderLines(){
   <div><label for="mo-${i}">Versement par mois (€)</label><input id="mo-${i}" data-f="monthly" type="number" min="0" step="10" inputmode="decimal" value="${l.monthly}"></div>
   <div><label for="si-${i}">Versé depuis (mois)</label><input id="si-${i}" data-f="since" type="month" max="${MONTH}" placeholder="AAAA-MM" value="${l.since}"></div></div>
   <p class="mut" id="q-${i}" style="margin-top:6px"></p>
+  <details><summary class="mut">Valeur relevée sur mon relevé</summary><div class="two"><div><label for="cu-${i}">Valeur actuelle (€)</label><input id="cu-${i}" data-f="cur" type="number" min="0" step="1" inputmode="decimal" value="${l.cur||""}"></div><div><label for="cd-${i}">Relevée le</label><input id="cd-${i}" data-f="curDate" type="date" value="${l.curDate}"></div></div><p class="mut">Si renseignée, la valeur part de ce montant puis suit les cours.</p></details>
   <details><summary class="mut">Modifier les scénarios (% par an)</summary><div class="two" style="grid-template-columns:1fr 1fr 1fr">${["Pessim.","Ration.","Optim."].map((n,k)=>`<div><label for="r${k}-${i}">${n}</label><input id="r${k}-${i}" data-f="r${k}" type="number" step="0.5" value="${r[k]}"></div>`).join("")}</div></details></div>`}).join(""):'<p class="mut">Aucune ligne. Ajoutez un placement ci-dessus.</p>';
 }
 function renderPf(){
@@ -486,7 +496,7 @@ function renderPf(){
   $("mtotal").innerHTML=monthly?`Total versé chaque mois : <b>${eur(monthly)}</b> · `+P.lines.filter(l=>l.monthly).map(l=>`${info(l.id)[1]} ${Math.round(100*l.monthly/monthly)} %`).join(", "):"Aucun versement mensuel pour l'instant.";
   hist.forEach((h,j)=>{const el=$("q-"+P.lines[j].id);if(el)el.innerHTML=(h.invested?`Investi à ce jour : ${eur(h.invested)}. `:"")+(h.live?`Vaut ${eur(h.value)} (${dpct(h.value/h.invested-1)}). `:h.note?h.note+" ":"")+(h.day!==undefined?`Dernière séance : ${dpct(h.day)}`:"")});
   // passé
-  const past=PX&&tracked.length?pastCurve(tracked):null;
+  const withBuys=tracked.filter(h=>h.buys.length),past=PX&&withBuys.length?pastCurve(withBuys):null;
   $("hchart").style.display=past?"":"none";$("hleg").hidden=!past;
   if(past)chart($("hchart"),[{v:past.invested,c:"var(--dep)",dash:1},{v:past.value,c:"var(--inv)"}],{height:220,area:1,labels:i=>past.keys[i].slice(5)+"/"+past.keys[i].slice(2,4)});
   $("hnote").textContent=past?"Un point par mois, pour les lignes suivies. Les versements sont supposés faits au premier cours du mois, sans frais.":PX?"Indiquez vos dates d'achat pour voir ce graphique.":"Ce graphique apparaît dans la version en ligne, qui reçoit les cours.";
@@ -533,6 +543,8 @@ $("lines").addEventListener("input",e=>{
   const l=P.lines.find(l=>l.id==e.target.closest(".line").dataset.id),v=e.target.value;
   if(f=="date")l.date=v;
   else if(f=="since")l.since=/^\d{4}-(0[1-9]|1[0-2])$/.test(v)&&v<=MONTH?v:"";
+  else if(f=="cur")l.cur=num(v,0,1e8,0);
+  else if(f=="curDate")l.curDate=/^\d{4}-\d\d-\d\d$/.test(v)?v:"";
   else if(f=="amount")l.amount=num(v,0,1e8,0);
   else if(f=="monthly")l.monthly=num(v,0,1e6,0);
   else{l.r=[...rates(l)];l.r[+f[1]]=num(v,-40,40,0)}

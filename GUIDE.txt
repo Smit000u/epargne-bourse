@@ -3,7 +3,7 @@ EPARGNE OU BOURSE - METTRE L'APPLICATION EN LIGNE ET L'INSTALLER SUR LES TELEPHO
 Comptez 20 à 30 minutes, de préférence sur un ordinateur. Tout est gratuit.
 
 A. PREPARER
-1. Décompressez le fichier "Epargne ou Bourse v6.zip". Vous obtenez : index.html, manifest.webmanifest,
+1. Décompressez le fichier "Epargne ou Bourse v7.zip". Vous obtenez : index.html, manifest.webmanifest,
    sw.js, trois icônes (icon-180/192/512.png), update_prices.py, cours.yml et ce guide.
 
 B. METTRE LES FICHIERS SUR GITHUB
